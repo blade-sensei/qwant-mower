@@ -73,4 +73,16 @@ describe('MoveMower Usecase', () => {
     expect(mower.getPosition().x).toBe(32);
     expect(mower.getPosition().y).toBe(10);
   });
+
+    it('should change direction using a list moves, 2 rotations and 2 forward', () => {
+    const moves = ['L', 'F', 'L', 'F']
+    const position = Position.create({ x: 32, y: 11, orientation: 'W' });
+
+    const usecase = new MoveMower();
+    const mower = usecase.execute(position, moves);
+
+    expect(mower.getPosition().orientation).toBe('E');
+    expect(mower.getPosition().x).toBe(33);
+    expect(mower.getPosition().y).toBe(10);
+  });
 });
