@@ -1,0 +1,26 @@
+{
+  "name": "@qwant-mower/qwant-mower-e2e",
+  "version": "0.0.1",
+  "private": true,
+  "nx": {
+    "name": "qwant-mower-e2e",
+    "implicitDependencies": [
+      "qwant-mower"
+    ],
+    "targets": {
+      "e2e": {
+        "executor": "@nx/jest:jest",
+        "outputs": [
+          "{projectRoot}/test-output/jest/coverage"
+        ],
+        "options": {
+          "jestConfig": "apps/qwant-mower-e2e/jest.config.ts",
+          "passWithNoTests": true
+        },
+        "dependsOn": [
+          "qwant-mower:build"
+        ]
+      }
+    }
+  }
+}

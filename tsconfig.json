@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compileOnSave": false,
+  "files": [],
+  "references": [
+    {
+      "path": "./apps/qwant-mower-e2e"
+    },
+    {
+      "path": "./apps/qwant-mower"
+    }
+  ]
+}
