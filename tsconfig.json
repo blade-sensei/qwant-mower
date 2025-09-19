@@ -8,6 +8,12 @@
     },
     {
       "path": "./apps/qwant-mower"
+    },
+    {
+      "path": "./libs"
+    },
+    {
+      "path": "./libs/mower-core"
     }
   ]
 }
