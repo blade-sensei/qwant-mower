@@ -1,0 +1,36 @@
+import { Position } from "../ValueObjects/Position.js";
+
+export class Mower {
+  private _position: Position;
+
+  constructor(initialPosition: Position) {
+    this._position = initialPosition;
+  }
+
+  getPosition(): Position {
+    return this._position;
+  }
+
+  move() {
+    // Mapping orientation → vecteur de déplacement
+
+    let nextX = this._position.x;
+    let nextY = this._position.y;
+    if (this._position.orientation === 'S') {
+      nextY = this._position.y - 1;
+    } else if (this._position.orientation === 'N') {
+      nextY = this._position.y + 1;
+    }
+    else if (this._position.orientation === 'E') {
+      nextX = this._position.x + 1;
+    } else if (this._position.orientation === 'W') {
+      nextX = this._position.x - 1;
+    }
+
+    this._position = Position.create({
+      x: nextX,
+      y: nextY,
+      orientation: this._position.orientation
+    });
+  }
+}

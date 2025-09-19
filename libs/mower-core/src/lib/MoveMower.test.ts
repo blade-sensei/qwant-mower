@@ -8,8 +8,8 @@ describe('MoveMower Usecase', () => {
     const usecase = new MoveMower();
     const mower = usecase.execute(position);
 
-    expect(mower.position.x).toBe(0);
-    expect(mower.position.y).toBe(1);
+    expect(mower.getPosition().x).toBe(0);
+    expect(mower.getPosition().y).toBe(1);
   });
 
   it('should move to one step to the south', () => {
@@ -18,8 +18,8 @@ describe('MoveMower Usecase', () => {
     const usecase = new MoveMower();
     const mower = usecase.execute(position);
 
-    expect(mower.position.x).toBe(0);
-    expect(mower.position.y).toBe(-1);
+    expect(mower.getPosition().x).toBe(0);
+    expect(mower.getPosition().y).toBe(-1);
   });
 
   it('should move to one step to the east', () => {
@@ -28,28 +28,28 @@ describe('MoveMower Usecase', () => {
     const usecase = new MoveMower();
     const mower = usecase.execute(position);
 
-    expect(mower.position.x).toBe(1);
-    expect(mower.position.y).toBe(0);
+    expect(mower.getPosition().x).toBe(1);
+    expect(mower.getPosition().y).toBe(0);
   });
 
 
   it('should move to one step to the ouest', () => {
-    const position = Position.create({ x: 0, y: 0, orientation: 'O' });
+    const position = Position.create({ x: 0, y: 0, orientation: 'W' });
 
     const usecase = new MoveMower();
     const mower = usecase.execute(position);
 
-    expect(mower.position.x).toBe(-1);
-    expect(mower.position.y).toBe(0);
+    expect(mower.getPosition().x).toBe(-1);
+    expect(mower.getPosition().y).toBe(0);
   });
 
   it('should move to one step to the ouest with different start position', () => {
-    const position = Position.create({ x: 32, y: 11, orientation: 'O' });
+    const position = Position.create({ x: 32, y: 11, orientation: 'W' });
 
     const usecase = new MoveMower();
     const mower = usecase.execute(position);
 
-    expect(mower.position.x).toBe(31);
-    expect(mower.position.y).toBe(11);
+    expect(mower.getPosition().x).toBe(31);
+    expect(mower.getPosition().y).toBe(11);
   });
 });

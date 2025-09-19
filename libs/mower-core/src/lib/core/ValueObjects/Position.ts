@@ -1,7 +1,9 @@
+import { Orientation } from "./Orientation.js";
+
 export interface PositionProps {
   x: number;
   y: number;
-  orientation: string;
+  orientation: Orientation;
 }
 
 
@@ -16,7 +18,15 @@ export class Position {
     return position;
   }
 
-  get props() {
-    return this.properties;
+  get x() {
+    return this.properties.x;
+  }
+
+  get y() {
+    return this.properties.y;
+  }
+
+  get orientation() {
+    return this.properties.orientation;
   }
 }
