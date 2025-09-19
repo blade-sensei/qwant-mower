@@ -3,30 +3,35 @@ import { Position } from './core/ValueObjects/Position.js';
 
 describe('MoveMower Usecase', () => {
   it('should move to one step to the north', () => {
+    const moves: string[] = []
     const position =  Position.create({ x: 0, y: 0, orientation: 'N' });
 
     const usecase = new MoveMower();
-    const mower = usecase.execute(position);
+    const mower = usecase.execute(position, moves);
 
     expect(mower.getPosition().x).toBe(0);
     expect(mower.getPosition().y).toBe(1);
   });
 
   it('should move to one step to the south', () => {
+        const moves: string[] = []
+
     const position = Position.create({ x: 0, y: 0, orientation: 'S' });
 
     const usecase = new MoveMower();
-    const mower = usecase.execute(position);
+    const mower = usecase.execute(position, moves);
 
     expect(mower.getPosition().x).toBe(0);
     expect(mower.getPosition().y).toBe(-1);
   });
 
   it('should move to one step to the east', () => {
+        const moves: string[] = []
+
     const position = Position.create({ x: 0, y: 0, orientation: 'E' });
 
     const usecase = new MoveMower();
-    const mower = usecase.execute(position);
+    const mower = usecase.execute(position, moves);
 
     expect(mower.getPosition().x).toBe(1);
     expect(mower.getPosition().y).toBe(0);
@@ -34,22 +39,26 @@ describe('MoveMower Usecase', () => {
 
 
   it('should move to one step to the ouest', () => {
+    const moves: string[] = []
+
     const position = Position.create({ x: 0, y: 0, orientation: 'W' });
 
     const usecase = new MoveMower();
-    const mower = usecase.execute(position);
+    const mower = usecase.execute(position, moves);
 
     expect(mower.getPosition().x).toBe(-1);
     expect(mower.getPosition().y).toBe(0);
   });
 
-  it('should move to one step to the ouest with different start position', () => {
+  it('should change direction using a list of moves instructions', () => {
+    const moves = ['L']
     const position = Position.create({ x: 32, y: 11, orientation: 'W' });
 
     const usecase = new MoveMower();
-    const mower = usecase.execute(position);
+    const mower = usecase.execute(position, moves);
 
-    expect(mower.getPosition().x).toBe(31);
-    expect(mower.getPosition().y).toBe(11);
+    expect(mower.getPosition().orientation).toBe('S');
+    expect(mower.getPosition().x).toBe(32);
+    expect(mower.getPosition().y).toBe(10);
   });
 });

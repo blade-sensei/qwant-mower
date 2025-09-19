@@ -1,6 +1,23 @@
+import { Orientation } from "../ValueObjects/Orientation.js";
 import { Position } from "../ValueObjects/Position.js";
 
 export class Mower {
+  changeOrientation(move: 'L' | 'R') {
+    const orientations: Orientation[] = ['N', 'E', 'S', 'W'];
+    const currentIndex = orientations.indexOf(this._position.orientation);
+    let newIndex = currentIndex;
+    if (move === 'L') {
+      newIndex = (currentIndex - 1 + orientations.length) % orientations.length;
+    } else if (move === 'R') {
+      newIndex = (currentIndex + 1) % orientations.length;
+    }
+    this._position = Position.create({
+      x: this._position.x,
+      y: this._position.y,
+      orientation: orientations[newIndex]
+    });
+
+  }
   private _position: Position;
 
   constructor(initialPosition: Position) {
