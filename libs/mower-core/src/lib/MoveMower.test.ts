@@ -1,9 +1,10 @@
 import { MoveMower } from './core/MoveMower.js';
+import { Instruction } from './core/ValueObjects/Instruction.js';
 import { Position } from './core/ValueObjects/Position.js';
 
 describe('MoveMower Usecase', () => {
   it('should move to one step to the north', () => {
-    const moves: string[] = ['F']
+    const moves = [new Instruction('F')]
     const position = Position.create({ x: 0, y: 0, orientation: 'N' });
 
     const usecase = new MoveMower();
@@ -14,7 +15,7 @@ describe('MoveMower Usecase', () => {
   });
 
   it('should move to one step to the south', () => {
-    const moves: string[] = ['F']
+    const moves = [new Instruction('F')]
 
     const position = Position.create({ x: 0, y: 0, orientation: 'S' });
 
@@ -26,7 +27,7 @@ describe('MoveMower Usecase', () => {
   });
 
   it('should move to one step to the east', () => {
-    const moves: string[] = ['F']
+    const moves = [new Instruction('F')]
 
     const position = Position.create({ x: 0, y: 0, orientation: 'E' });
 
@@ -39,7 +40,7 @@ describe('MoveMower Usecase', () => {
 
 
   it('should move to one step to the ouest', () => {
-    const moves: string[] = ['F']
+    const moves = [new Instruction('F')]
 
     const position = Position.create({ x: 0, y: 0, orientation: 'W' });
 
@@ -51,7 +52,7 @@ describe('MoveMower Usecase', () => {
   });
 
   it('should change direction using a list of moves rotation', () => {
-    const moves = ['L']
+    const moves = [new Instruction('L')]
     const position = Position.create({ x: 32, y: 11, orientation: 'W' });
 
     const usecase = new MoveMower();
@@ -63,7 +64,7 @@ describe('MoveMower Usecase', () => {
   });
 
   it('should change direction using a list moves, 1 rotations and 1 forward', () => {
-    const moves = ['L', 'F']
+    const moves = [new Instruction('L'), new Instruction('F')]
     const position = Position.create({ x: 32, y: 11, orientation: 'W' });
 
     const usecase = new MoveMower();
@@ -74,8 +75,8 @@ describe('MoveMower Usecase', () => {
     expect(mower.getPosition().y).toBe(10);
   });
 
-    it('should change direction using a list moves, 2 rotations and 2 forward', () => {
-    const moves = ['L', 'F', 'L', 'F']
+  it('should change direction using a list moves, 2 rotations and 2 forward', () => {
+    const moves = [new Instruction('L'), new Instruction('F'), new Instruction('L'), new Instruction('F')]
     const position = Position.create({ x: 32, y: 11, orientation: 'W' });
 
     const usecase = new MoveMower();

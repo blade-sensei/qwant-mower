@@ -1,15 +1,15 @@
-import { RotationType } from "../ValueObjects/RotationType.js";
 import { Orientation } from "../ValueObjects/Orientation.js";
 import { Position } from "../ValueObjects/Position.js";
+import { Instruction } from "../ValueObjects/Instruction.js";
 
 export class Mower {
-  changeOrientation(rotationType: RotationType) {
+  changeOrientation(rotationType: Instruction) {
     const orientations: Orientation[] = ['N', 'E', 'S', 'W'];
     const currentIndex = orientations.indexOf(this._position.orientation);
     let newIndex = currentIndex;
-    if (rotationType === 'L') {
+    if (rotationType.shouldRotateToLeft()) {
       newIndex = (currentIndex - 1 + orientations.length) % orientations.length;
-    } else if (rotationType === 'R') {
+    } else if (rotationType.shouldRotateToRight()) {
       newIndex = (currentIndex + 1) % orientations.length;
     }
     this._position = Position.create({
