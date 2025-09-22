@@ -13,7 +13,7 @@
         "defaultConfiguration": "production",
         "options": {
           "platform": "node",
-          "outputPath": "apps/qwant-mower/dist",
+          "outputPath": "dist",
           "format": [
             "cjs"
           ],
@@ -21,7 +21,16 @@
           "main": "apps/qwant-mower/src/main.ts",
           "tsConfig": "apps/qwant-mower/tsconfig.app.json",
           "assets": [
-            "apps/qwant-mower/src/assets"
+            {
+              "input": "apps/qwant-mower/src",
+              "glob": "mowers.txt",
+              "output": "apps/qwant-mower/src"
+            },
+               {
+              "input": "apps/qwant-mower/src/workers",
+              "glob": "mower-worker.js",
+              "output": "apps/qwant-mower/src/workers"
+            }
           ],
           "esbuildOptions": {
             "sourcemap": true,

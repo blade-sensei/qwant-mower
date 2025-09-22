@@ -3,9 +3,12 @@
   "compilerOptions": {
     "outDir": "dist",
     "types": ["node"],
-    "rootDir": "src",
+    "rootDir": ".",
     "tsBuildInfoFile": "dist/tsconfig.app.tsbuildinfo"
   },
+  "references": [
+  { "path": "../../libs/mower-core" }
+  ],
   "include": ["src/**/*.ts"],
   "exclude": [
     "out-tsc",
