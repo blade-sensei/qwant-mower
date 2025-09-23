@@ -1,8 +1,10 @@
 import { Mower } from "./Mower";
 
+export type Cells = (string | null)[][];
+
 
 export class Grid {
-  private cells: (string | null)[][];
+  private cells: Cells;
 
   constructor(public width: number, public height: number) {
     this.cells = Array.from({ length: height + 1 }, () =>
@@ -20,5 +22,12 @@ export class Grid {
 
   placeMower(mower: Mower) {
     this.cells[mower.getPosition().y][mower.getPosition().x] = mower.getID();
+  }
+
+  removeMower(x: number, y: number): void {
+    if (this.cells[y]) {
+      console.log(`[info] remove in position x:${x} and y: ${y}`)
+      this.cells[y][x] = null;
+    }
   }
 }

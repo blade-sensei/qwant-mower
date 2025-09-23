@@ -1,5 +1,5 @@
 import { MowerTask, TaskGenerator } from "./TaskGenerator";
-import { Grid } from "../core/Entities/Grid";
+import { GardenWorker } from "./GardenWorker";
 
 export class WorkerRunner
 {
@@ -7,7 +7,7 @@ export class WorkerRunner
 
   async run(fileName: string)
   {
-    let grid: Grid | null = null;
+    let grid: number[] | null = null;
     let batch: MowerTask[] = [];
 
 
@@ -15,24 +15,18 @@ export class WorkerRunner
     for await (const mower of taskGenerator.generateMowerTasks(fileName)) {
 
      if (!grid) {
-      const [width, height] = mower.gridSize.split(" ").map(Number);
-      grid = new Grid(width, height);
-      console.log(`Grid initialized: ${width} x ${height}`);
+      grid = mower.gridSize.split(" ").map(Number);
     }
 
     batch.push(mower);
 
     if (batch.length === 2) {
       console.log('[info] running batch start');
-      console.log(batch);
-      //const results = await runWorker(batch);
-      //applyResultsOneByOne(grid, results);
+      const worker = new GardenWorker()
+      console.log('[info] batch to process', batch);
+       await worker.runWorker(batch, grid);
       batch = [];
     }
   }
-
-  // Process remaining mowers
-
-  console.log("Final grid:", grid);
   }
 }
