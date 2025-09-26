@@ -5,7 +5,7 @@ import { WorkerRunner } from "./app/WorkerRunner";
 console.log('running main..');
 
 async function main() {
-   const fileName = path.join(__dirname, "./mowers.txt");
+  const fileName = path.join(__dirname, "./mowers.txt");
   const worker = new WorkerRunner();
   await worker.run(fileName);
 }
