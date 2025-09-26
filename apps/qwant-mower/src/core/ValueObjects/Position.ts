@@ -13,7 +13,6 @@ export class Position {
 
 
   static create(props: PositionProps): Position {
-
     const position = new Position(props);
     return position;
   }

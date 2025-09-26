@@ -10,6 +10,19 @@ export class Mower {
     constructor(initialPosition: Position) {
     this.position = initialPosition;
   }
+
+  static restore(props: {position: Position, id: string})
+  {
+    const result = new Mower(props.position);
+    result.setId(props.id);
+    return result;
+  }
+
+  private setId(id: string)
+  {
+    this.id = id;
+  }
+
   changeOrientation(rotationType: Instruction) {
     const orientations: Orientation[] = ['N', 'E', 'S', 'W'];
     const currentIndex = orientations.indexOf(this.position.orientation);
